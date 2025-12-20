@@ -1,0 +1,32 @@
+name: RajeshInfraTest
+trigger:none
+pool: Rajeshagentpool
+stages:
+  - stage: Infra
+    displayName: Infrarajesh
+    jobs:
+      - job: infrajob
+        steps:
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/Rajesh_infra'
+            backendServiceArm: 'RajeshServconn45'
+            backendAzureRmResourceGroupName: 'rajesh1912'
+            backendAzureRmStorageAccountName: 'rajesstg'
+            backendAzureRmContainerName: 'rajescontainer'
+            backendAzureRmKey: 'terraform.tfstate'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'plan'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/Rajesh_infra'
+            environmentServiceNameAzureRM: 'RajeshServconn45'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'apply'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/Rajesh_infra'
+            environmentServiceNameAzureRM: 'RajeshServconn45'
+     
